@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniChat - Dual AI & Human Hybrid Chat Hub (Standalone Preview)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- React & Babel Standalone CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-main: #0B0F17;
+      --bg-card: rgba(22, 29, 45, 0.75);
+      --bg-card-hover: rgba(30, 41, 59, 0.8);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --accent-primary: #6366F1;
+      --accent-glow: rgba(99, 102, 241, 0.35);
+      --accent-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #D946EF 100%);
+      --sidebar-bg: rgba(15, 23, 42, 0.95);
+      --user-msg-bg: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      --bot-msg-bg: rgba(30, 41, 59, 0.85);
+      --human-msg-bg: rgba(15, 23, 42, 0.9);
+      --shadow-glow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      --font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-code: 'Fira Code', monospace;
+    }
+
+    [data-theme="cyberpunk"] {
+      --bg-main: #090014;
+      --bg-card: rgba(24, 6, 42, 0.75);
+      --border-color: rgba(236, 72, 153, 0.2);
+      --text-main: #FDF2F8;
+      --text-muted: #F472B6;
+      --accent-primary: #EC4899;
+      --accent-glow: rgba(236, 72, 153, 0.5);
+      --accent-gradient: linear-gradient(135deg, #EC4899 0%, #8B5CF6 50%, #06B6D4 100%);
+      --user-msg-bg: linear-gradient(135deg, #DB2777 0%, #7C3AED 100%);
+    }
+
+    [data-theme="emerald"] {
+      --bg-main: #041B15;
+      --bg-card: rgba(6, 44, 34, 0.75);
+      --border-color: rgba(16, 185, 129, 0.2);
+      --text-main: #ECFDF5;
+      --text-muted: #6EE7B7;
+      --accent-primary: #10B981;
+      --accent-glow: rgba(16, 185, 129, 0.4);
+      --accent-gradient: linear-gradient(135deg, #10B981 0%, #059669 50%, #0D9488 100%);
+      --user-msg-bg: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #F8FAFC;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --bg-card-hover: rgba(241, 245, 249, 0.9);
+      --border-color: rgba(226, 232, 240, 0.8);
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --accent-primary: #4F46E5;
+      --accent-glow: rgba(79, 70, 229, 0.2);
+      --accent-gradient: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+      --sidebar-bg: #FFFFFF;
+      --user-msg-bg: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+      --bot-msg-bg: #F1F5F9;
+      --human-msg-bg: #E2E8F0;
+      --shadow-glow: 0 4px 20px 0 rgba(0, 0, 0, 0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-family); }
+    body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 9999px; }
+
+    .glass-panel { background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--border-color); box-shadow: var(--shadow-glow); }
+    .gradient-text { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-btn { background: var(--accent-gradient); color: #FFFFFF; transition: all 0.25s ease; box-shadow: 0 4px 14px var(--accent-glow); }
+    .gradient-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    @keyframes bubblePop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop { animation: bubblePop 0.25s ease forwards; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // AI Personas
+    const AI_PERSONAS = [
+      { id: 'nova', name: 'Nova AI', role: 'General Assistant', badge: 'Standard AI', avatar: '✨', description: 'Versatile AI assistant for answers and explanations.' },
+      { id: 'atlas', name: 'Atlas Code', role: 'Senior Developer', badge: 'Code Expert', avatar: '⚡', description: 'Specialized in React, JavaScript, and coding architecture.' },
+      { id: 'luna', name: 'Luna Creative', role: 'Content Writer', badge: 'Creative AI', avatar: '🎨', description: 'Expert in creative writing, copywriting, and storytelling.' },
+      { id: 'echo', name: 'Echo Support', role: 'Customer Success', badge: 'Support Bot', avatar: '🛠️', description: 'Focused on product support and FAQs.' }
+    ];
+
+    // Human Contacts
+    const HUMAN_CONTACTS = [
+      { id: 'alex', name: 'Alex Rivera', role: 'Customer Success Lead', avatar: '👨‍💼', status: 'online', statusText: 'Online • Responds instantly' },
+      { id: 'sarah', name: 'Sarah Chen', role: 'Senior UI/UX Designer', avatar: '👩‍🎨', status: 'online', statusText: 'Online • Active in Design' },
+      { id: 'marcus', name: 'Marcus Vance', role: 'Lead Fullstack Engineer', avatar: '👨‍💻', status: 'away', statusText: 'Away • Reviewing PRs' },
+      { id: 'elena', name: 'Elena Rostova', role: 'Product Manager', avatar: '👩‍💼', status: 'online', statusText: 'Online • Planning Roadmap' }
+    ];
+
+    // Sound Synthesizer
+    class SoundEngine {
+      constructor() { this.ctx = null; this.enabled = true; }
+      init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); }
+      playSend() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.frequency.setValueAtTime(440, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.12);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(); osc.stop(this.ctx.currentTime + 0.12);
+        } catch (e) {}
+      }
+      playReceive() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          [523.25, 659.25].forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const start = now + idx * 0.08;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.12, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.15);
+            osc.connect(gain); gain.connect(this.ctx.destination);
+            osc.start(start); osc.stop(start + 0.15);
+          });
+        } catch (e) {}
+      }
+    }
+    const sounds = new SoundEngine();
+
+    // Smart Local AI Reply Generator
+    function generateSmartAIReply(input, persona) {
+      const q = input.toLowerCase();
+      if (persona.id === 'atlas') {
+        if (q.includes('react') || q.includes('code') || q.includes('state')) {
+          return `Here is how you handle state in **React**:
+
+\`\`\`jsx
+import React, { useState } from 'react';
+
+export function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    <button onClick={() => setCount(c => c + 1)} className="px-4 py-2 bg-indigo-600 rounded-lg text-white font-bold">
+      Count: {count}
+    </button>
+  );
+}
+\`\`\`
+1. **useState** updates reactive state instantly.
+2. Keep state updates immutable!`;
+        }
+      }
+      if (persona.id === 'luna' && (q.includes('story') || q.includes('write'))) {
+        return `✨ *Here is a creative story prompt for you:*
+
+> **"The Silicon Sunrise"**
+> High above Neo-Tokyo, the first autonomous satellite opened its solar wings, emitting a frequency that echoed like music across the continent...`;
+      }
+      if (q.includes('hello') || q.includes('hi') || q.includes('hey')) {
+        return `Hello! 👋 I'm **${persona.name}** (${persona.role}). How can I assist you with your questions or code today?`;
+      }
+      return `That's a fantastic prompt about **"${input}"**!
+
+1. **Overview**: OmniChat allows seamless switching between **AI Chatbots** and **Live Human Contacts**.
+2. **Next Steps**: Feel free to ask for code snippets, text summaries, or switch to Human Agent mode above!`;
+    }
+
+    // Smart Human Agent Reply Generator
+    function generateSmartHumanReply(input, contact) {
+      const q = input.toLowerCase();
+      if (q.includes('hello') || q.includes('hi')) {
+        return `Hey! Good to meet you. I'm ${contact.name} from our human team. What can I help you with today?`;
+      }
+      return `Thanks for reaching out about "${input}"! I've noted this down. Is there anything specific you'd like our team to inspect or assist with?`;
+    }
+
+    function MainApp() {
+      const [theme, setTheme] = useState('dark');
+      const [mode, setMode] = useState('ai');
+      const [activePersona, setActivePersona] = useState(AI_PERSONAS[0]);
+      const [activeContact, setActiveContact] = useState(HUMAN_CONTACTS[0]);
+      const [messages, setMessages] = useState([
+        {
+          id: 'welcome',
+          sender: 'ai',
+          senderName: 'Nova AI',
+          avatar: '✨',
+          text: 'Welcome to **OmniChat**! 🚀\n\nYou can talk with **AI Chatbots** or switch to **Human Support Team** in the sidebar. Type a message below to start!',
+          timestamp: 'Just now'
+        }
+      ]);
+      const [input, setInput] = useState('');
+      const [isTyping, setIsTyping] = useState(false);
+      const endRef = useRef(null);
+
+      useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+      }, [theme]);
+
+      useEffect(() => {
+        endRef.current?.scrollIntoView({ behavior: 'smooth' });
+      }, [messages, isTyping]);
+
+      const handleSend = async () => {
+        if (!input.trim() || isTyping) return;
+        const text = input.trim();
+        setInput('');
+
+        const userMsg = {
+          id: 'user-' + Date.now(),
+          sender: 'user',
+          senderName: 'You',
+          text,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+        setMessages(prev => [...prev, userMsg]);
+        sounds.playSend();
+        setIsTyping(true);
+
+        setTimeout(() => {
+          let reply = '';
+          if (mode === 'ai') {
+            reply = generateSmartAIReply(text, activePersona);
+            setMessages(prev => [...prev, {
+              id: 'reply-' + Date.now(),
+              sender: 'ai',
+              senderName: activePersona.name,
+              avatar: activePersona.avatar,
+              text: reply,
+              timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            }]);
+          } else {
+            reply = generateSmartHumanReply(text, activeContact);
+            setMessages(prev => [...prev, {
+              id: 'reply-' + Date.now(),
+              sender: 'human',
+              senderName: activeContact.name,
+              avatar: activeContact.avatar,
+              text: reply,
+              timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            }]);
+          }
+          setIsTyping(false);
+          sounds.playReceive();
+        }, 1000);
+      };
+
+      const renderFormatted = (text) => {
+        return text.split('\n').map((line, i) => (
+          <p key={i} className="mb-1 leading-relaxed">{line}</p>
+        ));
+      };
+
+      return (
+        <div className="flex h-screen w-screen overflow-hidden bg-[var(--bg-main)] text-[var(--text-main)]">
+          {/* Sidebar */}
+          <aside className="w-80 bg-[var(--sidebar-bg)] border-r border-[var(--border-color)] flex flex-col p-4">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-pink-500 flex items-center justify-center text-xl font-black">💬</div>
+              <div>
+                <h1 className="font-extrabold text-lg">Omni<span className="gradient-text">Chat</span></h1>
+                <p className="text-xs text-[var(--text-muted)]">AI & Human Hybrid Hub</p>
+              </div>
+            </div>
+
+            {/* Mode Switcher */}
+            <div className="p-1 bg-[var(--bg-card)] rounded-xl border border-[var(--border-color)] flex gap-1 mb-4">
+              <button
+                onClick={() => setMode('ai')}
+                className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${mode === 'ai' ? 'bg-indigo-600 text-white' : 'text-[var(--text-muted)]'}`}
+              >
+                🤖 AI Chatbot
+              </button>
+              <button
+                onClick={() => setMode('human')}
+                className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${mode === 'human' ? 'bg-emerald-600 text-white' : 'text-[var(--text-muted)]'}`}
+              >
+                👥 Human Agent
+              </button>
+            </div>
+
+            {/* List */}
+            <div className="flex-1 overflow-y-auto space-y-2">
+              <div className="text-[10px] uppercase font-bold text-[var(--text-muted)] tracking-wider">
+                {mode === 'ai' ? 'AI Personas' : 'Human Support Team'}
+              </div>
+              {mode === 'ai' ? (
+                AI_PERSONAS.map(p => (
+                  <button
+                    key={p.id}
+                    onClick={() => setActivePersona(p)}
+                    className={`w-full p-2.5 rounded-xl text-left flex items-center gap-3 transition-all ${activePersona.id === p.id ? 'bg-indigo-600/20 border border-indigo-500/40' : 'hover:bg-[var(--bg-card)]'}`}
+                  >
+                    <span className="text-xl">{p.avatar}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold">{p.name}</div>
+                      <div className="text-[10px] text-[var(--text-muted)] truncate">{p.role}</div>
+                    </div>
+                  </button>
+                ))
+              ) : (
+                HUMAN_CONTACTS.map(c => (
+                  <button
+                    key={c.id}
+                    onClick={() => setActiveContact(c)}
+                    className={`w-full p-2.5 rounded-xl text-left flex items-center gap-3 transition-all ${activeContact.id === c.id ? 'bg-emerald-600/20 border border-emerald-500/40' : 'hover:bg-[var(--bg-card)]'}`}
+                  >
+                    <span className="text-xl">{c.avatar}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold">{c.name}</div>
+                      <div className="text-[10px] text-[var(--text-muted)] truncate">{c.role}</div>
+                    </div>
+                  </button>
+                ))
+              )}
+            </div>
+
+            {/* Theme switcher */}
+            <div className="pt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs">
+              <span>Theme:</span>
+              <div className="flex gap-1">
+                <button onClick={() => setTheme('dark')} className={`px-2 py-1 rounded ${theme === 'dark' ? 'bg-indigo-600 text-white' : 'bg-slate-800'}`}>Dark</button>
+                <button onClick={() => setTheme('cyberpunk')} className={`px-2 py-1 rounded ${theme === 'cyberpunk' ? 'bg-pink-600 text-white' : 'bg-slate-800'}`}>Cyber</button>
+                <button onClick={() => setTheme('light')} className={`px-2 py-1 rounded ${theme === 'light' ? 'bg-amber-500 text-white' : 'bg-slate-800'}`}>Light</button>
+              </div>
+            </div>
+          </aside>
+
+          {/* Main Area */}
+          <main className="flex-1 flex flex-col h-full">
+            {/* Header */}
+            <header className="px-6 py-4 border-b border-[var(--border-color)] bg-[var(--bg-card)] flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="text-2xl">{mode === 'ai' ? activePersona.avatar : activeContact.avatar}</span>
+                <div>
+                  <h2 className="font-bold text-sm">{mode === 'ai' ? activePersona.name : activeContact.name}</h2>
+                  <p className="text-xs text-[var(--text-muted)]">{mode === 'ai' ? activePersona.role : activeContact.statusText}</p>
+                </div>
+              </div>
+              <span className={`px-3 py-1 rounded-full text-xs font-bold ${mode === 'ai' ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}`}>
+                {mode === 'ai' ? '🤖 AI Mode' : '👥 Human Mode'}
+              </span>
+            </header>
+
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+              {messages.map(msg => (
+                <div key={msg.id} className={`flex gap-3 ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                  <div className="w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center text-sm">{msg.sender === 'user' ? '👤' : msg.avatar}</div>
+                  <div className={`max-w-[75%] p-4 rounded-2xl text-xs sm:text-sm border shadow-lg ${msg.sender === 'user' ? 'gradient-btn text-white border-transparent' : 'bg-[var(--bot-msg-bg)] border-[var(--border-color)] text-[var(--text-main)]'}`}>
+                    {renderFormatted(msg.text)}
+                  </div>
+                </div>
+              ))}
+              {isTyping && (
+                <div className="flex gap-2 items-center text-xs text-[var(--text-muted)]">
+                  <span>{mode === 'ai' ? activePersona.name : activeContact.name} is typing...</span>
+                </div>
+              )}
+              <div ref={endRef} />
+            </div>
+
+            {/* Input */}
+            <div className="p-4 border-t border-[var(--border-color)] bg-[var(--bg-card)] flex gap-2">
+              <input
+                type="text"
+                value={input}
+                onChange={e => setInput(e.target.value)}
+                onKeyDown={e => e.key === 'Enter' && handleSend()}
+                placeholder="Type a message..."
+                className="flex-1 px-4 py-2.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-xs sm:text-sm focus:outline-none focus:border-indigo-500"
+              />
+              <button onClick={handleSend} className="px-6 py-2.5 rounded-xl gradient-btn font-bold text-xs">Send</button>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<MainApp />);
+  </script>
+</body>
+</html>
