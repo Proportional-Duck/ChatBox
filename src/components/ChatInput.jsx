@@ -92,21 +92,21 @@ export default function ChatInput({
           <img
             src={attachedImage}
             alt="Preview"
-            className="w-20 h-20 object-cover rounded-xl border border-indigo-500/40 shadow-lg"
+            className="w-20 h-20 object-cover rounded-xl border border-sky-400/50 shadow-lg shadow-sky-500/20"
           />
           <button
             onClick={() => setAttachedImage(null)}
-            className="absolute -top-1.5 -right-1.5 p-1 rounded-full bg-rose-600 text-white hover:bg-rose-500 shadow"
+            className="absolute -top-1.5 -right-1.5 p-1 rounded-full bg-rose-600 text-white hover:bg-rose-500 shadow-md shadow-rose-600/30"
           >
             <X className="w-3 h-3" />
           </button>
         </div>
       )}
 
-      <div className="relative flex items-end gap-2 bg-[var(--bg-main)] p-2 rounded-2xl border border-[var(--border-color)] focus-within:border-indigo-500 transition-colors shadow-inner">
+      <div className="relative flex items-end gap-2 bg-[var(--bg-main)] p-2 rounded-2xl border border-[var(--border-color)] focus-within:border-sky-400 focus-within:ring-2 focus-within:ring-sky-400/20 transition-all shadow-inner">
         {/* Attachment Upload Button */}
-        <label className="p-2 rounded-xl text-[var(--text-muted)] hover:text-indigo-400 hover:bg-indigo-500/10 cursor-pointer transition-colors flex-shrink-0">
-          <ImageIcon className="w-5 h-5" />
+        <label className="p-2 rounded-xl text-[var(--text-muted)] hover:text-sky-300 hover:bg-sky-500/15 cursor-pointer transition-colors flex-shrink-0">
+          <ImageIcon className="w-5 h-5 text-sky-400" />
           <input
             type="file"
             accept="image/*"
@@ -122,11 +122,11 @@ export default function ChatInput({
           title={isListening ? "Stop listening" : "Speak to type"}
           className={`p-2 rounded-xl transition-all flex-shrink-0 ${
             isListening 
-              ? 'bg-rose-600 text-white animate-pulse shadow-lg shadow-rose-600/30' 
-              : 'text-[var(--text-muted)] hover:text-indigo-400 hover:bg-indigo-500/10'
+              ? 'bg-rose-600 text-white animate-pulse shadow-lg shadow-rose-600/40 ring-2 ring-rose-400' 
+              : 'text-[var(--text-muted)] hover:text-sky-300 hover:bg-sky-500/15'
           }`}
         >
-          {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
+          {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5 text-sky-400" />}
         </button>
 
         {/* Text Input Area */}
@@ -138,26 +138,26 @@ export default function ChatInput({
           placeholder={isListening ? "Listening to your voice..." : "Type a message... (Press Enter to send)"}
           rows={1}
           disabled={disabled}
-          className="flex-1 bg-transparent border-none focus:outline-none resize-none text-xs sm:text-sm text-[var(--text-main)] placeholder-[var(--text-muted)] py-2 min-h-[40px] max-h-[120px]"
+          className="flex-1 bg-transparent border-none focus:outline-none resize-none text-xs sm:text-sm text-[var(--text-main)] placeholder-sky-300/40 py-2 min-h-[40px] max-h-[120px]"
         />
 
-        {/* Send Button */}
+        {/* Send Button with Sky Blue to Scarlet Red Accent */}
         <button
           onClick={handleSend}
           disabled={(!text.trim() && !attachedImage) || isTyping || disabled}
           className={`p-2.5 rounded-xl gradient-btn flex items-center justify-center flex-shrink-0 transition-all ${
             (!text.trim() && !attachedImage) || isTyping || disabled 
               ? 'opacity-40 cursor-not-allowed shadow-none' 
-              : 'opacity-100 shadow-md'
+              : 'opacity-100 shadow-md hover:scale-105 active:scale-95'
           }`}
         >
-          <Send className="w-4 h-4" />
+          <Send className="w-4 h-4 text-white" />
         </button>
       </div>
 
       {isListening && (
         <div className="mt-1 text-[11px] text-rose-400 font-semibold flex items-center gap-1.5 animate-pulse px-1">
-          <span className="w-2 h-2 rounded-full bg-rose-500" />
+          <span className="w-2 h-2 rounded-full bg-rose-500 shadow-sm shadow-rose-500" />
           Listening... Speak clearly into your microphone
         </div>
       )}

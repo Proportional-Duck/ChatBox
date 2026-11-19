@@ -62,13 +62,13 @@ export default function SettingsModal({
       <div className="w-full max-w-lg bg-[var(--sidebar-bg)] border border-[var(--border-color)] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="px-6 py-4 border-b border-[var(--border-color)] flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center font-bold">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-400 flex items-center justify-center font-bold">
               ⚙️
             </div>
             <div>
               <h3 className="font-extrabold text-base text-[var(--text-main)]">Preferences & Config</h3>
-              <p className="text-xs text-[var(--text-muted)]">Configure AI model keys, voice narration, & theme</p>
+              <p className="text-xs text-[var(--text-muted)]">Sky Blue, Cloud Mist, & Scarlet Accent settings</p>
             </div>
           </div>
 
@@ -86,10 +86,11 @@ export default function SettingsModal({
           <div className="space-y-3 p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
-                <Key className="w-4 h-4 text-indigo-400" />
+                <Key className="w-4 h-4 text-sky-400" />
                 Google Gemini API Key (Optional)
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-sky-500/15 text-sky-300 border border-sky-400/30 font-semibold flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                 Free Engine Active
               </span>
             </div>
@@ -104,7 +105,7 @@ export default function SettingsModal({
                 placeholder="AIzaSy... (Leave empty to use built-in engine)"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                className="flex-1 px-3 py-2 text-xs rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-[var(--text-main)] focus:outline-none focus:border-indigo-500 font-mono"
+                className="flex-1 px-3 py-2 text-xs rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] text-[var(--text-main)] focus:outline-none focus:border-sky-400 font-mono"
               />
               <button
                 onClick={handleSaveApiKey}
@@ -114,14 +115,16 @@ export default function SettingsModal({
               </button>
             </div>
             {savedKeySuccess && (
-              <p className="text-[11px] text-emerald-400 font-semibold">Saved successfully!</p>
+              <p className="text-[11px] text-sky-400 font-semibold flex items-center gap-1">
+                <Check className="w-3.5 h-3.5" /> Saved successfully!
+              </p>
             )}
           </div>
 
           {/* Section 2: Visual Themes */}
           <div className="space-y-3 p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)]">
             <span className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
-              <Palette className="w-4 h-4 text-pink-400" />
+              <Palette className="w-4 h-4 text-rose-400" />
               Application Color Theme
             </span>
 
@@ -130,36 +133,38 @@ export default function SettingsModal({
                 onClick={() => setTheme('dark')}
                 className={`p-3 rounded-xl border text-left flex flex-col gap-1 transition-all ${
                   currentTheme === 'dark'
-                    ? 'border-indigo-500 bg-indigo-500/15 text-white font-bold'
-                    : 'border-[var(--border-color)] bg-[var(--bg-main)] text-[var(--text-muted)]'
+                    ? 'border-sky-400 bg-sky-500/20 text-white font-bold ring-1 ring-sky-400/50'
+                    : 'border-[var(--border-color)] bg-[var(--bg-main)] text-[var(--text-muted)] hover:border-sky-500/30'
                 }`}
               >
-                <div className="w-full h-3 rounded bg-indigo-600 mb-1" />
-                <span className="text-xs">Dark Glass</span>
+                <div className="w-full h-3 rounded bg-gradient-to-r from-sky-500 to-sky-400 mb-1 flex items-center justify-end px-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                </div>
+                <span className="text-xs">Sky Cloud (Night)</span>
+              </button>
+
+              <button
+                onClick={() => setTheme('light')}
+                className={`p-3 rounded-xl border text-left flex flex-col gap-1 transition-all ${
+                  currentTheme === 'light'
+                    ? 'border-sky-400 bg-sky-500/20 text-white font-bold ring-1 ring-sky-400/50'
+                    : 'border-[var(--border-color)] bg-[var(--bg-main)] text-[var(--text-muted)] hover:border-sky-500/30'
+                }`}
+              >
+                <div className="w-full h-3 rounded bg-gradient-to-r from-sky-300 via-sky-200 to-white mb-1" />
+                <span className="text-xs">Cloud Day (Airy)</span>
               </button>
 
               <button
                 onClick={() => setTheme('cyberpunk')}
                 className={`p-3 rounded-xl border text-left flex flex-col gap-1 transition-all ${
                   currentTheme === 'cyberpunk'
-                    ? 'border-pink-500 bg-pink-500/15 text-white font-bold'
-                    : 'border-[var(--border-color)] bg-[var(--bg-main)] text-[var(--text-muted)]'
+                    ? 'border-rose-500 bg-rose-500/20 text-white font-bold ring-1 ring-rose-500/50'
+                    : 'border-[var(--border-color)] bg-[var(--bg-main)] text-[var(--text-muted)] hover:border-rose-500/30'
                 }`}
               >
-                <div className="w-full h-3 rounded bg-pink-600 mb-1" />
-                <span className="text-xs">Cyberpunk</span>
-              </button>
-
-              <button
-                onClick={() => setTheme('emerald')}
-                className={`p-3 rounded-xl border text-left flex flex-col gap-1 transition-all ${
-                  currentTheme === 'emerald'
-                    ? 'border-emerald-500 bg-emerald-500/15 text-white font-bold'
-                    : 'border-[var(--border-color)] bg-[var(--bg-main)] text-[var(--text-muted)]'
-                }`}
-              >
-                <div className="w-full h-3 rounded bg-emerald-600 mb-1" />
-                <span className="text-xs">Emerald Mint</span>
+                <div className="w-full h-3 rounded bg-gradient-to-r from-sky-400 via-rose-500 to-red-600 mb-1" />
+                <span className="text-xs">Scarlet Dusk</span>
               </button>
             </div>
           </div>
@@ -168,7 +173,7 @@ export default function SettingsModal({
           <div className="space-y-3 p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
-                <Volume2 className="w-4 h-4 text-emerald-400" />
+                <Volume2 className="w-4 h-4 text-sky-400" />
                 Audio & Voice Playback
               </span>
               <label className="relative inline-flex items-center cursor-pointer">
@@ -178,7 +183,7 @@ export default function SettingsModal({
                   onChange={(e) => handleSoundToggle(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600" />
+                <div className="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-500" />
               </label>
             </div>
 
@@ -193,7 +198,7 @@ export default function SettingsModal({
                 step="0.1"
                 value={voiceRate}
                 onChange={(e) => handleRateChange(e.target.value)}
-                className="w-full accent-indigo-500"
+                className="w-full accent-sky-500"
               />
             </div>
           </div>
@@ -201,16 +206,16 @@ export default function SettingsModal({
           {/* Section 4: Data Management */}
           <div className="space-y-3 p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)]">
             <span className="text-xs font-bold text-[var(--text-main)] flex items-center gap-1.5">
-              <Download className="w-4 h-4 text-amber-400" />
+              <Download className="w-4 h-4 text-sky-400" />
               Data & Storage
             </span>
 
             <div className="flex gap-2">
               <button
                 onClick={onExportAllData}
-                className="flex-1 py-2 px-3 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors flex items-center justify-center gap-1.5"
+                className="flex-1 py-2 px-3 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-200 border border-sky-500/20 hover:border-sky-500/40 transition-colors flex items-center justify-center gap-1.5"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5 text-sky-400" />
                 Export Chat Logs
               </button>
 
@@ -218,7 +223,7 @@ export default function SettingsModal({
                 onClick={onClearAllData}
                 className="py-2 px-3 text-xs font-semibold rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 transition-colors flex items-center justify-center gap-1.5"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="w-3.5 h-3.5 text-rose-400" />
                 Clear All Data
               </button>
             </div>
@@ -228,7 +233,7 @@ export default function SettingsModal({
         {/* Footer */}
         <div className="p-4 border-t border-[var(--border-color)] bg-slate-950/60 text-center">
           <p className="text-[11px] text-[var(--text-muted)]">
-            OmniChat v1.0 • Built with React & Vite • 100% Free Chatbot Installed
+            OmniChat • Sky Blue & Cloud Atmosphere with Scarlet Accents
           </p>
         </div>
       </div>

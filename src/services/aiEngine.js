@@ -7,7 +7,7 @@ export const AI_PERSONAS = [
     role: 'General Assistant',
     badge: 'Standard AI',
     avatar: '✨',
-    color: 'from-blue-500 to-indigo-600',
+    color: 'from-sky-500 to-blue-600',
     description: 'Versatile AI assistant for answers, explanations, ideas, and daily tasks.',
     greeting: "Hello! I'm Nova, your AI assistant. How can I help you today?"
   },
@@ -17,7 +17,7 @@ export const AI_PERSONAS = [
     role: 'Senior Developer',
     badge: 'Code Expert',
     avatar: '⚡',
-    color: 'from-violet-500 to-purple-600',
+    color: 'from-sky-600 to-indigo-600',
     description: 'Specialized in web development, debugging, algorithms, and code architecture.',
     greeting: "Hey dev! I'm Atlas. Ready to solve coding bugs, write clean React code, or discuss system architecture!"
   },
@@ -27,7 +27,7 @@ export const AI_PERSONAS = [
     role: 'Content & Copywriter',
     badge: 'Creative AI',
     avatar: '🎨',
-    color: 'from-pink-500 to-rose-600',
+    color: 'from-rose-500 to-red-600',
     description: 'Expert in creative writing, marketing copy, brainstorming, and storytelling.',
     greeting: "Greetings! I'm Luna. Let's create inspiring stories, catchy headlines, or engaging copy together."
   },
@@ -37,7 +37,7 @@ export const AI_PERSONAS = [
     role: 'Customer Success',
     badge: 'Support Bot',
     avatar: '🛠️',
-    color: 'from-emerald-500 to-teal-600',
+    color: 'from-sky-400 to-teal-500',
     description: 'Focused on product support, feature guides, troubleshooting, and FAQs.',
     greeting: "Welcome! I'm Echo, your product guide. Ask me any question about features, pricing, or setup."
   }

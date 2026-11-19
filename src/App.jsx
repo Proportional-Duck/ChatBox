@@ -283,7 +283,7 @@ export default function App() {
       />
 
       {/* Main Chat Workspace */}
-      <main className="flex-1 flex flex-col h-full min-w-0 bg-slate-950/20 relative">
+      <main className="flex-1 flex flex-col h-full min-w-0 bg-sky-950/10 backdrop-blur-[2px] relative">
         {/* Header */}
         <ChatHeader
           mode={mode}

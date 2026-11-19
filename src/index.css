@@ -2,69 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Core Design System & CSS Variables */
+/* Core Design System & CSS Variables - Sky Blue, Cloud Shade & Touch of Scarlet Red */
 :root {
-  --bg-main: #0B0F17;
-  --bg-card: rgba(22, 29, 45, 0.7);
-  --bg-card-hover: rgba(30, 41, 59, 0.8);
-  --border-color: rgba(255, 255, 255, 0.08);
-  --text-main: #F1F5F9;
-  --text-muted: #94A3B8;
-  --accent-primary: #6366F1;
-  --accent-glow: rgba(99, 102, 241, 0.35);
-  --accent-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #D946EF 100%);
-  --sidebar-bg: rgba(15, 23, 42, 0.95);
-  --user-msg-bg: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
-  --bot-msg-bg: rgba(30, 41, 59, 0.85);
-  --human-msg-bg: rgba(15, 23, 42, 0.9);
-  --shadow-glow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --bg-main: #071322; /* Deep Cloud Night Sky */
+  --bg-card: rgba(14, 30, 52, 0.72); /* Frosted Cloud Glass */
+  --bg-card-hover: rgba(20, 44, 76, 0.85);
+  --border-color: rgba(56, 189, 248, 0.18); /* Sky Blue Cloud Rim */
+  --text-main: #F0F9FF; /* Cloud White */
+  --text-muted: #93C5FD; /* Soft Sky Mist */
+  --accent-primary: #0EA5E9; /* Vibrant Sky Blue */
+  --accent-sky: #38BDF8; /* Radiant Sky Light */
+  --accent-scarlet: #FF2400; /* Pure Touch of Scarlet Red */
+  --accent-glow: rgba(14, 165, 233, 0.40);
+  --accent-gradient: linear-gradient(135deg, #0284C7 0%, #0EA5E9 70%, #FF2400 100%);
+  --sidebar-bg: rgba(8, 20, 36, 0.96);
+  --user-msg-bg: linear-gradient(135deg, #0284C7 0%, #0EA5E9 76%, #FF2400 100%);
+  --bot-msg-bg: rgba(15, 33, 58, 0.85);
+  --human-msg-bg: rgba(10, 24, 44, 0.92);
+  --shadow-glow: 0 8px 32px 0 rgba(2, 132, 199, 0.22);
   --font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   --font-code: 'Fira Code', monospace;
 }
 
-/* Theme Options */
-[data-theme="cyberpunk"] {
-  --bg-main: #090014;
-  --bg-card: rgba(24, 6, 42, 0.75);
-  --border-color: rgba(236, 72, 153, 0.2);
-  --text-main: #FDF2F8;
-  --text-muted: #F472B6;
-  --accent-primary: #EC4899;
-  --accent-glow: rgba(236, 72, 153, 0.5);
-  --accent-gradient: linear-gradient(135deg, #EC4899 0%, #8B5CF6 50%, #06B6D4 100%);
-  --user-msg-bg: linear-gradient(135deg, #DB2777 0%, #7C3AED 100%);
-}
-
-[data-theme="emerald"] {
-  --bg-main: #041B15;
-  --bg-card: rgba(6, 44, 34, 0.75);
-  --border-color: rgba(16, 185, 129, 0.2);
-  --text-main: #ECFDF5;
-  --text-muted: #6EE7B7;
-  --accent-primary: #10B981;
-  --accent-glow: rgba(16, 185, 129, 0.4);
-  --accent-gradient: linear-gradient(135deg, #10B981 0%, #059669 50%, #0D9488 100%);
-  --user-msg-bg: linear-gradient(135deg, #059669 0%, #0D9488 100%);
-}
-
+/* Daylight Cloud Sky Theme */
+[data-theme="cloud-day"],
 [data-theme="light"] {
-  --bg-main: #F8FAFC;
-  --bg-card: rgba(255, 255, 255, 0.85);
-  --bg-card-hover: rgba(241, 245, 249, 0.9);
-  --border-color: rgba(226, 232, 240, 0.8);
-  --text-main: #0F172A;
-  --text-muted: #64748B;
-  --accent-primary: #4F46E5;
-  --accent-glow: rgba(79, 70, 229, 0.2);
-  --accent-gradient: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
-  --sidebar-bg: #FFFFFF;
-  --user-msg-bg: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
-  --bot-msg-bg: #F1F5F9;
-  --human-msg-bg: #E2E8F0;
-  --shadow-glow: 0 4px 20px 0 rgba(0, 0, 0, 0.06);
+  --bg-main: #F0F9FF; /* Light Fluffy Cloud Sky */
+  --bg-card: rgba(255, 255, 255, 0.88); /* Cloud White Frosted Glass */
+  --bg-card-hover: rgba(224, 242, 254, 0.95);
+  --border-color: rgba(186, 230, 253, 0.75);
+  --text-main: #0B2545; /* Deep Twilight Navy */
+  --text-muted: #0284C7; /* Sky Blue */
+  --accent-primary: #0284C7;
+  --accent-sky: #0EA5E9;
+  --accent-scarlet: #E11D48;
+  --accent-glow: rgba(2, 132, 199, 0.25);
+  --accent-gradient: linear-gradient(135deg, #0284C7 0%, #0EA5E9 75%, #E11D48 100%);
+  --sidebar-bg: rgba(255, 255, 255, 0.96);
+  --user-msg-bg: linear-gradient(135deg, #0284C7 0%, #0EA5E9 78%, #E11D48 100%);
+  --bot-msg-bg: #E0F2FE;
+  --human-msg-bg: #F1F5F9;
+  --shadow-glow: 0 4px 20px 0 rgba(2, 132, 199, 0.12);
 }
 
-/* Global Reset */
+/* Scarlet Dusk Theme */
+[data-theme="scarlet-dusk"],
+[data-theme="cyberpunk"] {
+  --bg-main: #0A0F1D;
+  --bg-card: rgba(18, 26, 44, 0.78);
+  --border-color: rgba(255, 36, 0, 0.25);
+  --text-main: #FFF1F2;
+  --text-muted: #BAE6FD;
+  --accent-primary: #FF2400;
+  --accent-sky: #38BDF8;
+  --accent-scarlet: #FF2400;
+  --accent-glow: rgba(255, 36, 0, 0.45);
+  --accent-gradient: linear-gradient(135deg, #38BDF8 0%, #0284C7 45%, #FF2400 100%);
+  --user-msg-bg: linear-gradient(135deg, #0284C7 0%, #FF2400 100%);
+  --sidebar-bg: rgba(10, 16, 30, 0.96);
+}
+
+/* Global Reset & Atmospheric Cloud Backdrop */
 * {
   margin: 0;
   padding: 0;
@@ -74,12 +72,16 @@
 
 body {
   background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(at 12% 16%, rgba(56, 189, 248, 0.22) 0px, transparent 55%),
+    radial-gradient(at 92% 12%, rgba(255, 36, 0, 0.12) 0px, transparent 45%),
+    radial-gradient(at 50% 88%, rgba(14, 165, 233, 0.14) 0px, transparent 60%);
   color: var(--text-main);
   overflow-x: hidden;
   min-height: 100vh;
 }
 
-/* Scrollbar Customization */
+/* Custom Scrollbar in Sky Blue */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -90,15 +92,15 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(56, 189, 248, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(56, 189, 248, 0.5);
 }
 
-/* Utility Animations & Glass Effects */
+/* Glassmorphism Panels */
 .glass-panel {
   background: var(--bg-card);
   backdrop-filter: blur(16px);
@@ -107,23 +109,25 @@ body {
   box-shadow: var(--shadow-glow);
 }
 
+/* Gradient Text with Sky Blue & Scarlet Red Touch */
 .gradient-text {
   background: var(--accent-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+/* Gradient Buttons */
 .gradient-btn {
   background: var(--accent-gradient);
   color: #FFFFFF;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 14px var(--accent-glow);
+  box-shadow: 0 4px 16px var(--accent-glow);
 }
 
 .gradient-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px var(--accent-glow);
-  opacity: 0.95;
+  box-shadow: 0 6px 22px var(--accent-glow);
+  opacity: 0.96;
 }
 
 .gradient-btn:active {
@@ -146,7 +150,7 @@ body {
   animation: bubblePop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Pulse Glow */
+/* Pulse Glow with Scarlet Accent */
 @keyframes pulseGlow {
   0%, 100% {
     opacity: 0.6;
